@@ -1,26 +1,140 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-brand-blue:          #1d9bf0;
+  --color-brand-green:         #00ba7c;
+  --color-brand-yellow:        #ffd400;
+  --color-brand-coral:         #ff6b6b;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-display: "Inter", sans-serif;
+  --font-body:    "Inter", sans-serif;
+  --font-mono:    "JetBrains Mono", monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --shadow-card:       0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-glow-blue:  0 0 20px rgba(29,155,240,0.25);
+  --shadow-glow-green: 0 0 20px rgba(0,186,124,0.25);
+
+  --animate-fade-up:         fade-up 0.5s ease forwards;
+  --animate-fade-up-delay-1: fade-up 0.5s ease 0.1s forwards;
+  --animate-fade-up-delay-2: fade-up 0.5s ease 0.2s forwards;
+  --animate-fade-up-delay-3: fade-up 0.5s ease 0.3s forwards;
+  --animate-fade-in:         fade-in 0.4s ease forwards;
+  --animate-bounce-subtle:   bounce-subtle 2s ease-in-out infinite;
+  --animate-pulse-dot:       pulse-dot 1.5s ease-in-out infinite;
+
+  @keyframes fade-up {
+    0%   { opacity: 0; transform: translateY(16px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes bounce-subtle {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-4px); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@import "tailwindcss";
+
+/* ── Design tokens as CSS vars — these actually change at runtime ── */
+@layer base {
+  :root {
+    --bg:             #ffffff;
+    --bg-subtle:      #f7f7f7;
+    --bg-muted:       #efefef;
+    --fg:             #0f0f0f;
+    --fg-secondary:   #536471;
+    --fg-muted:       #8b98a5;
+    --bd:             #eff3f4;
+  }
+
+  /* next-themes adds .dark to <html> — this is what actually runs */
+  html.dark {
+    --bg:             #0f0f0f;
+    --bg-subtle:      #1a1a1a;
+    --bg-muted:       #252525;
+    --fg:             #e7e9ea;
+    --fg-secondary:   #71767b;
+    --fg-muted:       #536471;
+    --bd:             #2f3336;
+  }
+
+  * {
+    border-color: var(--bd);
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "Inter", sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: rgba(29, 155, 240, 0.2);
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bd); border-radius: 9999px; }
+}
+
+/* ── Theme-aware utility classes using the runtime vars ── */
+@layer utilities {
+  .bg-theme         { background-color: var(--bg); }
+  .bg-theme-subtle  { background-color: var(--bg-subtle); }
+  .bg-theme-muted   { background-color: var(--bg-muted); }
+  .text-theme       { color: var(--fg); }
+  .text-theme-sec   { color: var(--fg-secondary); }
+  .text-theme-muted { color: var(--fg-muted); }
+  .border-theme     { border-color: var(--bd); }
+
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(135deg, #1d9bf0 0%, #00ba7c 100%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .dot-grid {
+    background-image: radial-gradient(circle, var(--bd) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@layer components {
+  .card {
+    background-color: var(--bg);
+    border-radius: 1rem;
+    border: 1px solid var(--bd);
+    box-shadow: var(--shadow-card);
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--bd);
+  }
 }
